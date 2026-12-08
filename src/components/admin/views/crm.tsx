@@ -211,13 +211,18 @@ export function CrmView({ user }: { user: AdminUser }) {
     }
   }, [qApplied, statusFilter]);
 
-  useEffect(() => { loadContacts(); }, [loadContacts]);
+  useEffect(() => { queueMicrotask(() => { void loadContacts(); }); }, [loadContacts]);
 
   // Chargement du détail
   useEffect(() => {
-    if (!detailId) { setDetail(null); setConsents([]); return; }
+    if (!detailId) {
+      queueMicrotask(() => { setDetail(null); setConsents([]); });
+      return;
+    }
     let cancelled = false;
-    setDetailLoading(true);
+    queueMicrotask(() => {
+      if (!cancelled) setDetailLoading(true);
+    });
     apiGet<{ contact: ContactDetail; consents: ConsentRecordItem[] }>(`/api/admin/crm/contacts/${detailId}`)
       .then((data) => {
         if (!cancelled) { setDetail(data.contact); setConsents(data.consents); }

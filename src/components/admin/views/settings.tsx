@@ -102,7 +102,7 @@ export function SettingsView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const save = async () => {
     setSaving(true);

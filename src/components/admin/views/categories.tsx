@@ -56,7 +56,7 @@ export function CategoriesView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const openCreate = () => { setEditingId(null); setForm(EMPTY_FORM); setDialogOpen(true); };
 

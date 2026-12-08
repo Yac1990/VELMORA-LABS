@@ -54,13 +54,8 @@ function ensureSocket(): Socket {
   if (socket) return socket;
   socket = io(CHAT_SOCKET_URL, {
     transports: ["websocket", "polling"],
-    reconnection: true,
-    /* Reconnexion sans limite : le mini-service peut redémarrer (bun --hot) ou
-       être momentanément absent (production Vercel) ; les widgets affichent
-       alors leur état « indisponible » honnête et repartent dès le retour. */
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 1000,
-    reconnectionDelayMax: 5000,
+    reconnection: false,
+    timeout: 2000,
   });
 
   /* Les événements serveur sont redistribués aux abonnés du registre.

@@ -73,7 +73,7 @@ export function ConversionsView({ user }: { user: AdminUser }) {
     }
   }, [status, includeDemo]);
 
-  useEffect(() => { load(1); setPage(1); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(1); setPage(1); }); }, [load]);
 
   const applyStatusChange = async () => {
     if (!statusTarget) return;

@@ -79,7 +79,7 @@ export function AdminApp({ onExitToStore }: { onExitToStore: () => void }) {
     }
   }, []);
 
-  useEffect(() => { loadMe(); }, [loadMe]);
+  useEffect(() => { queueMicrotask(() => { void loadMe(); }); }, [loadMe]);
 
   if (loading) {
     return (

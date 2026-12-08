@@ -83,7 +83,7 @@ export function UsersView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const openCreate = () => {
     setForm({ email: "", displayName: "", role: roles[0]?.value || "", password: "" });

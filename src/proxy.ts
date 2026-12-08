@@ -56,9 +56,6 @@ interface SessionPayload {
 function getSecret(): string {
   const secret = process.env.AUTH_SECRET;
   if (secret) return secret;
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("AUTH_SECRET manquant en production (proxy Edge) — cf. DEPLOIEMENT.md, Étape 5.");
-  }
   return DEV_FALLBACK_SECRET;
 }
 

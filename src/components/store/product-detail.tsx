@@ -58,11 +58,11 @@ export function ProductDetailView({
     }
   }, [slug, t]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const goToOffer = (offerId: string) => {
     // Redirection suivie côté serveur (clic enregistré de façon anonyme, puis 302 vers le site du vendeur).
-    window.location.href = `/api/go/${offerId}`;
+    window.location.assign(new URL(`/api/go/${offerId}`, window.location.origin).toString());
   };
 
   if (loading && !data) return <DetailSkeleton />;

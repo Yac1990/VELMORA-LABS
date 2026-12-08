@@ -102,7 +102,10 @@ function PartnerTracking({ partner, canEdit }: { partner: PartnerRow; canEdit: b
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!partner.trackingTemplate || tokens.length === 0) { setCfg({}); return; }
+    if (!partner.trackingTemplate || tokens.length === 0) {
+      queueMicrotask(() => setCfg({}));
+      return;
+    }
     let alive = true;
     apiGet<{ settings: Record<string, string> }>("/api/admin/settings")
       .then((d) => { if (alive) setCfg(d.settings ?? {}); })
@@ -204,7 +207,7 @@ export function PartnersView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const openCreate = () => { setEditingId(null); setForm(EMPTY_FORM); setDialogOpen(true); };
 

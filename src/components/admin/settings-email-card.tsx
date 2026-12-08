@@ -107,10 +107,12 @@ export function SettingsEmailCard() {
   }, []);
 
   useEffect(() => {
-    setLoading(true);
-    Promise.all([loadConfig(), loadLogs()])
-      .catch((e) => toast.error(e instanceof Error ? e.message : "Erreur de chargement de la configuration e-mail"))
-      .finally(() => setLoading(false));
+    queueMicrotask(() => {
+      setLoading(true);
+      Promise.all([loadConfig(), loadLogs()])
+        .catch((e) => toast.error(e instanceof Error ? e.message : "Erreur de chargement de la configuration e-mail"))
+        .finally(() => setLoading(false));
+    });
   }, [loadConfig, loadLogs]);
 
   const sendTest = async () => {

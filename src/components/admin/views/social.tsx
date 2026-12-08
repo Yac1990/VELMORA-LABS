@@ -139,7 +139,7 @@ export function SocialView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { loadPosts(); }, [loadPosts]);
+  useEffect(() => { queueMicrotask(() => { void loadPosts(); }); }, [loadPosts]);
 
   // Options d'assets texte liables (bibliothèque IA)
   useEffect(() => {

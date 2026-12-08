@@ -235,16 +235,20 @@ export function CatalogView({
   );
 
   useEffect(() => {
-    load({ cat, type, sort, page, q: appliedQ });
+    queueMicrotask(() => {
+      void load({ cat, type, sort, page, q: appliedQ });
+    });
   }, [load, cat, type, sort, page, appliedQ]);
 
   // Filtres reçus de l'extérieur (menu catégories, recherche d'en-tête, hash).
   // Valeur "" (chaîne vide) = réinitialisation explicite vers « toutes les catégories ».
   useEffect(() => {
-    setCat(seed.cat ? seed.cat : "all");
-    setQInput(seed.q ?? "");
-    setAppliedQ(seed.q ?? "");
-    setPage(1);
+    queueMicrotask(() => {
+      setCat(seed.cat ? seed.cat : "all");
+      setQInput(seed.q ?? "");
+      setAppliedQ(seed.q ?? "");
+      setPage(1);
+    });
   }, [seed]);
 
   // Synchronisation optionnelle du hash : #/store?cat=…&q=…

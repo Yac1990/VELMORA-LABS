@@ -60,7 +60,7 @@ export function AuditView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(1); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(1); }); }, [load]);
 
   const totalPages = Math.max(1, Math.ceil(total / perPage));
 

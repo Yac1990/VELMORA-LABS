@@ -194,7 +194,7 @@ export function ProductsView({ user }: { user: AdminUser }) {
   }, [q, status, categoryId]);
 
   // Chargement à chaque changement de page ou de filtres appliqués
-  useEffect(() => { void load(page); }, [load, page]);
+  useEffect(() => { queueMicrotask(() => { void load(page); }); }, [load, page]);
 
   const applyFilters = () => { setQ(qInput); setPage(1); };
 

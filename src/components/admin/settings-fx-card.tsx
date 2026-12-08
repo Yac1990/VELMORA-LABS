@@ -64,7 +64,7 @@ export function SettingsFxCard({ user }: { user?: AdminUser | null }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const refresh = async () => {
     setRefreshing(true);

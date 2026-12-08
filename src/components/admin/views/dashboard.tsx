@@ -102,7 +102,7 @@ export function DashboardView({ user: _user }: { user: AdminUser }) {
     }
   }, [period, from, to, includeDemo]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const chartData = useMemo(() => {
     if (!data) return [];

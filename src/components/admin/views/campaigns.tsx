@@ -60,7 +60,7 @@ export function CampaignsView({ user }: { user: AdminUser }) {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load]);
 
   const submit = async () => {
     if (form.name.trim().length < 3) { toast.error("Nom de campagne requis (3 caractères minimum)."); return; }

@@ -681,7 +681,7 @@ function LibraryPanel({
     }
   }, [typeFilter, statusFilter]);
 
-  useEffect(() => { load(); }, [load, refreshKey]);
+  useEffect(() => { queueMicrotask(() => { void load(); }); }, [load, refreshKey]);
 
   const act = async (asset: AiAssetDto, body: Record<string, unknown>, successMsg: string) => {
     setBusyId(asset.id);

@@ -93,8 +93,9 @@ export function NotificationBell() {
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [badge, setBadge] = useState(0);
   const [perm, setPerm] = useState<"default" | "granted" | "denied" | "unsupported">("unsupported");
+  const [lastSeen, setLastSeen] = useState<number>(0);
 
-  const lastSeenRef = useRef<number>(Date.now());
+  const lastSeenRef = useRef<number>(0);
   const itemsRef = useRef<CatalogItem[]>([]);
 
   useEffect(() => { itemsRef.current = items; }, [items]);
@@ -132,14 +133,19 @@ export function NotificationBell() {
     } catch {
       // stockage indisponible — baseline session uniquement
     }
-    void loadItems();
-    setPerm(typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported");
+    queueMicrotask(() => {
+      setLastSeen(lastSeenRef.current);
+      void loadItems();
+      setPerm(typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported");
+    });
   }, [loadItems]);
 
   const markSeen = useCallback(() => {
-    lastSeenRef.current = Date.now();
+    const nowTs = Date.now();
+    lastSeenRef.current = nowTs;
+    setLastSeen(nowTs);
     try {
-      window.localStorage.setItem(LASTSEEN_KEY, new Date(lastSeenRef.current).toISOString());
+      window.localStorage.setItem(LASTSEEN_KEY, new Date(nowTs).toISOString());
     } catch {
       // stockage indisponible
     }
@@ -232,7 +238,7 @@ export function NotificationBell() {
           ) : (
             <ul className="divide-y">
               {items.map((item) => {
-                const isNew = new Date(item.updatedAt).getTime() > lastSeenRef.current;
+                const isNew = new Date(item.updatedAt).getTime() > lastSeen;
                 return (
                   <li key={item.slug}>
                     <button
